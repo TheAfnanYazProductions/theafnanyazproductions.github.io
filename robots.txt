@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fozayelafnan.github.io/theafnanyazproductions.github.io/sitemap.xml
