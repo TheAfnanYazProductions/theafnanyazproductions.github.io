@@ -146,7 +146,7 @@ function buildLongDetails(){
    const install = d.install.map(item => `<li>${safeText(item)}</li>`).join('');
    const trouble = d.trouble.map(item => `<li>${safeText(item)}</li>`).join('');
    const download = g.download || '#';
-   const downloadLabel = g.kind === 'zip' ? 'OPEN ZIP DOWNLOAD ↗' : 'DOWNLOAD APK ↗';
+   const downloadLabel = 'DOWNLOAD ↗';
    return `<article class="long-game" id="details-${safeText(g.id)}">
      <header class="long-game-head">
        ${img ? `<img src="${safeText(img)}" alt="${safeText(g.name)} artwork" loading="lazy" onerror="this.style.display='none'">` : '<div class="cover"><span class="emoji">◈</span></div>'}
@@ -170,7 +170,7 @@ function openDetail(id){
  const d=longDetails[g.id]||{}; const img=g.image||g.fallback||''; const dl=g.download||'#';
  const esc=safeText;
  const list=(items,ordered=false)=>`<${ordered?'ol':'ul'}>${(items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</${ordered?'ol':'ul'}>`;
- const downloadLabel=g.kind==='zip'?'DOWNLOAD ZIP ↗':'DOWNLOAD APK ↗';
+ const downloadLabel='DOWNLOAD ↗';
  detailContent.innerHTML=`<div class="detail-copy">
  <a class="backline" href="#games" onclick="document.getElementById('detailClose').click();return true">← BACK TO ALL GAMES</a>
  <div class="detail-hero"><div class="detail-art" aria-label="${esc(g.name)} artwork">${img?`<img id="detailImg" src="${esc(img)}" alt="${esc(g.name)} artwork">`:`<span>${esc(g.art||'◈')}</span>`}</div><div><div class="kicker">${g.third?'THIRD-PARTY GAME LISTING':'FOZAYX ORIGINAL PROJECT'}</div><h2 id="detailTitle">${esc(g.name)}</h2><p>${esc(g.type)}</p><span class="owner ${g.third?'third':''}">${esc(g.owner)}</span><div class="meta"><span class="pill">CATEGORY: ${esc(g.cat.toUpperCase())}</span><span class="pill">FILE: ${esc((g.kind||'APK').toUpperCase())}</span><span class="pill">PLATFORM: ANDROID LISTING</span></div><div class="detail-actions"><a class="btn" href="${esc(dl)}" ${dl==='#'?'':'target="_blank" rel="noopener"'}>${downloadLabel}</a>${g.view?`<a class="btn ghost" href="${esc(g.view)}" target="_blank" rel="noopener">VIEW SOURCE ↗</a>`:''}</div></div></div>
